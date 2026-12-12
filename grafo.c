@@ -78,3 +78,83 @@ int grafo_liberar(Grafo *g){
     return 1;
 
 }
+
+int dijkstra(Grafo *g, int origem, int *dist, int *anterior){
+
+    //Checagem pra ver se é nulo
+    if(g == NULL){
+        return 0;
+    }
+
+    //Criando variável tamanho
+    int n_v = g->numero_vertices;
+
+    //Testando pra ver se vai dar um nó inexistente
+    if(origem < 0 || origem >= n_v){
+        return 0;
+    }
+
+    //Criando vetor que só vai ser usado aqui
+    int *fechado = (int*) malloc(n_v * sizeof(int));
+
+    //Valores iniciais
+    for(int i = 0; i < n_v; i++){
+        fechado[i] = 0;
+        dist[i] = INT_MAX;
+        anterior[i] = -1;
+    }
+
+    dist[origem] = 0; //Valor inicial da origem deve ser zero;
+
+    //Variavel que vai ditar o escolhido da vez 
+    int escolhido;
+
+    for(int k = 0; k < n_v; k++){
+
+        escolhido = -1;
+
+        for(int i = 0; i < n_v; i++){
+            //Verifica se já foi fechado a distância
+            if(fechado[i]){
+                continue;
+            }
+
+            //Checa primeiro se ele é -1 para não dar error com valor inexistente e para colocar o escolhido
+            //Depois é checado para ver o menor valor possível, nós inalcançáveis estarão com INT_MAX
+            if(escolhido == -1 || dist[i] < dist[escolhido]){
+                escolhido = i;
+            }
+        }
+
+        if(escolhido == -1 || dist[escolhido] == INT_MAX){
+            break;
+        }
+
+        fechado[escolhido] = 1;
+
+        for(int j = 0; j < n_v; j++){
+
+            //Checando se o vértice escolhido possui ligação com o da iteração
+            if(g->matriz[escolhido][j] == -1){
+                continue;
+            }
+
+            //Checando se o vértice da iteração está fechado
+            if(fechado[j]){
+                continue;
+            }
+
+            //Vê se o caminho novo é menor que o atual
+            if(dist[escolhido] + g->matriz[escolhido][j] < dist[j]){
+                dist[j] = dist[escolhido] + g->matriz[escolhido][j];
+                anterior[j] = escolhido;
+            }
+
+        }
+
+        free(fechado);
+        return 1;
+
+    }
+
+}

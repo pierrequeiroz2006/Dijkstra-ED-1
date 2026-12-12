@@ -5,7 +5,7 @@ typedef struct grafo Grafo;
 
 Grafo *grafo_criar(int n_vertices);
 int grafo_colocar_aresta(Grafo *g, int u, int v, int peso);
-void dijkstra(Grafo *g, int origem, int *dist, int *anterior);
+int dijkstra(Grafo *g, int origem, int *dist, int *anterior);
 void imprimir_caminho(int *anterior, int destino);
 int grafo_liberar(Grafo *g);
 

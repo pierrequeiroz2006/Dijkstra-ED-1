@@ -29,3 +29,31 @@ Grafo *grafo_criar(int n_vertices) {
     //Retorno o grafo
     return g;
 }
+
+int grafo_colocar_aresta(Grafo *g, int u, int v, int peso){
+
+    //Checagem para ver se o grafo existe
+    if(g == NULL){
+        return 0;
+    }
+
+    //Checagem para ver se bate com o número de vértices
+    if(u > (g->numero_vertices - 1) || v > (g->numero_vertices - 1)){
+        return 0;
+    }
+
+    //Checagem pra ver se os índices são negativos
+    if(u < 0 || v < 0){
+        return 0;
+    }
+
+    //Checagem para ver se o peso é negativo (O algoritmo de Dijkstra não permite isso)
+    if(peso < 0){
+        return 0;
+    }
+
+    g->matriz[u][v] = peso;
+
+    return 1;
+
+}

@@ -52,7 +52,28 @@ int grafo_colocar_aresta(Grafo *g, int u, int v, int peso){
         return 0;
     }
 
+    //Escrita do peso da Aresta
     g->matriz[u][v] = peso;
+
+    return 1;
+
+}
+
+int grafo_liberar(Grafo *g){
+    
+    //Checo para ver se o grafo já está nulo
+    if(g == NULL){
+        return 0;
+    }
+
+    //Cada malloc dado na matriz vai ser retirado com o free
+    for(int i = 0; i < g->numero_vertices; i++){
+        free(g->matriz[i]);
+    }
+
+    //Libero a matriz e por fim o data struct
+    free(g->matriz);
+    free(g);
 
     return 1;
 

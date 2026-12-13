@@ -100,6 +100,6 @@ O caminho direto de A até B custa 4, mas o algoritmo encontra um caminho mais c
 
 [Vídeo de explicação](https://youtu.be/paLIa0QtyyA?si=wy806k2rrLifoaAS)
 
-## Autor(es)
+## Autor
 
 - Pierre Queiroz da Costa Pereira - Matrícula: 20250113805

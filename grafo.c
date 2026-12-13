@@ -151,10 +151,31 @@ int dijkstra(Grafo *g, int origem, int *dist, int *anterior){
             }
 
         }
-
-        free(fechado);
-        return 1;
-
     }
+
+    free(fechado);
+    return 1;
+
+}
+
+void imprimir_caminho(int *anterior,int *distancia, int destino){
+
+    if(distancia[destino] == INT_MAX){
+        printf("Sem caminho");
+        return;
+    }    
+    
+    //Se tiver anterior impre o 1 caminho atee ele
+    if(anterior[destino] != -1){
+        imprimir_caminho(anterior, distancia, anterior[destino]);
+
+        //Peso da última aresta = diferença entre as distâncias
+        int peso = distancia[destino] - distancia[anterior[destino]];
+
+        printf(" --[%d]--> ", peso);
+    }
+
+    //imprime o proprio vertice depois q acaba
+    printf("%c", 'A' + destino);
 
 }
